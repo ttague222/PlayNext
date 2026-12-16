@@ -1,4 +1,4 @@
-# Gamer Type Quiz (playnxt.io/quiz): Design
+# Gamer Type Quiz (playnxt.io/gamer): Design
 
 Date: 2026-12-16. Status: draft for Tom's approval. Builder check done.
 
@@ -36,7 +36,7 @@ Tom will post it himself, mostly on Reddit and TikTok.
 - Copy rules: plain and warm, sounds like a real person, no em dashes or en dashes.
 - Lives in the existing `playnxt-web` repo (Vite + React SPA, Vercel serverless functions in `api/`, GA4 via `src/analytics.js`, Vercel Analytics).
 - Picks come from the existing public engine endpoint the site already calls (`getRecommendations` in `src/api.js`). Engine rules hold: three picks with explanations, never empty, works anonymously.
-- Short, memorable address for TikTok bios: `playnxt.io/quiz`.
+- Short, memorable address for TikTok bios: `playnxt.io/gamer`. (`/quiz` is already the site's "What should I play tonight?" picker, and scenario pages link into it, so the gamer quiz takes `/gamer`.)
 - iOS gives no install referrer. A result can only follow a brand-new iPhone user into the app if they come back and tap an "Open in PlayNxt" link after installing. Android passes it through the Play install referrer, which the app already reads (`mobile-app/src/services/attributionService.ts`).
 
 ## Approaches
@@ -49,7 +49,7 @@ Tom will post it himself, mostly on Reddit and TikTok.
 
 ### How it plays
 
-1. Landing at `/quiz`: a one-line hook ("What kind of gamer are you, really?") and a Start button. Nothing about the app yet.
+1. Landing at `/gamer`: a one-line hook ("What kind of gamer are you, really?") and a Start button. Nothing about the app yet.
 2. One platform question first ("What do you play on?", multi-select: PC, PlayStation, Xbox, Switch, Mobile). Not scored; it only filters the picks. "A bit of everything" is allowed.
 3. Eight scored questions, one per screen, each an absurd situation with four answers. Tap an answer and it moves on. A thin progress bar, no back button needed (allowed if cheap).
 4. A short reveal moment, then the result.
@@ -104,30 +104,30 @@ No API change is needed. The engine treats `genres` as a filter on `play_style` 
 ```
 
 - **Share my type:** uses the phone's share sheet where available, otherwise copies the link. A "Save image" option downloads the tall image for TikTok and Instagram.
-- **Get picks every night:** goes to the App Store or Play Store with the source and the type attached (`utm_source=quiz&utm_content=<type-slug>` on Android). On a phone with the app installed, an "Open in PlayNxt" link opens the app straight to picks for that type.
+- **Get picks every night:** goes to the App Store or Play Store with the source and the type attached (`utm_source=gamer-quiz&utm_campaign=<type-slug>` on Android, which the app's existing referrer parser already reads). On a phone with the app installed, an "Open in PlayNxt" link opens the app straight to picks for that type.
 - **Retake** starts a new run with freshly drawn questions.
 
 ### Shared links
 
-- A shared link is `playnxt.io/quiz/r/<type-slug>`. It is server-rendered (like the existing `/pick/` pages) so Reddit, Discord and iMessage previews show the type's wide image and a title like "I'm The Side Quest Goblin. What are you?"
+- A shared link is `playnxt.io/gamer/r/<type-slug>`. It is server-rendered (like the existing `/pick/` pages) so Reddit, Discord and iMessage previews show the type's wide image and a title like "I'm The Side Quest Goblin. What are you?"
 - The page shows the type and its roast, and the main button is "Take the quiz". It does not show the sharer's three picks, so the link is the same for everyone with that type and caches well.
 
 ### Images
 
 - Two static images per type (about 18 types): wide 1200x630 for link previews and tall 1080x1920 for TikTok and Instagram.
-- Tom's call: bold typography plus one big icon per type (starting icons are in the content draft), in the PlayNxt brand colors, with `playnxt.io/quiz` on the image. Generated from one shared template by a render script in the repo, so changing copy regenerates all of them. Tom approves the look before launch. Custom illustrations for the most shared types can come later.
+- Tom's call: bold typography plus one big icon per type (starting icons are in the content draft), in the PlayNxt brand colors, with `playnxt.io/gamer` on the image. Generated from one shared template by a render script in the repo, so changing copy regenerates all of them. Tom approves the look before launch. Custom illustrations for the most shared types can come later.
 
 ### App hand-off (small, rides the next app build)
 
-- **Android:** when the install referrer has `utm_source=quiz` and a known type, the first Play tab visit shows one card: "Your picks as The Side Quest Goblin", which starts a session with the same mapped inputs. It shows once and can be dismissed.
-- **iOS and installed apps:** the "Open in PlayNxt" link on the result page points at a separate path, `playnxt.io/quiz/open/<type-slug>`, which opens the app to the same card. Only `/quiz/open/*` is added to the app link paths (`api/aasa.js`, `api/assetlinks.js` and the app's `linking.js`). `/quiz` and the shared `/quiz/r/*` pages stay in the browser, so a shared link always shows the web page and its preview, even on a phone with the app installed. If the app isn't installed, `/quiz/open/<slug>` falls back to the store.
+- **Android:** when the install referrer has `utm_source=gamer-quiz` and a known type, the first Play tab visit shows one card: "Your picks as The Side Quest Goblin", which starts a session with the same mapped inputs. It shows once and can be dismissed.
+- **iOS and installed apps:** the "Open in PlayNxt" link on the result page points at a separate path, `playnxt.io/gamer/open/<type-slug>`, which opens the app to the same card. Only `/gamer/open/*` is added to the app link paths (`api/aasa.js`, `api/assetlinks.js` and the app's `linking.js`). `/gamer` and the shared `/gamer/r/*` pages stay in the browser, so a shared link always shows the web page and its preview, even on a phone with the app installed. If the app isn't installed, `/gamer/open/<slug>` falls back to the store.
 - The "Open in PlayNxt" button stays hidden behind a site flag until the app build with the hand-off is live in both stores.
 - This is not folded into 1.8.0. The web quiz ships first on its own, since it needs no app release. The hand-off joins the next app build after 1.8.0. Until then, store buttons still carry the quiz as the install source.
 
 ### Measuring it
 
 - Site (GA4): `quiz_start`, `quiz_answer` (question id only), `quiz_complete` (type), `quiz_share` (method), `quiz_store_click` (store, type), `quiz_open_app`, `quiz_retake`, `quiz_reroll`.
-- App: installs with `install_source=quiz` (Android), and `quiz_handoff_opened` when the hand-off card is used.
+- App: installs with `install_source=gamer-quiz` (Android), and `quiz_handoff_opened` when the hand-off card is used.
 - What success looks like: completion rate from start, share rate, store clicks per completion, and quiz installs on Android, checked about two weeks after Tom's first posts. Tom sets the targets once there is a baseline.
 
 ## Decided by Tom
