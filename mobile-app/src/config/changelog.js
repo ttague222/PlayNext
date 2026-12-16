@@ -10,7 +10,7 @@ export const CHANGELOG = {
       {
         icon: 'leaf-outline',
         headline: 'Seasonal picks on the Play tab',
-        body: "Starting November 1, each season has a few picks made for it, like couch co-op for when everyone's over, and the app's colors change to match. Tap one and you get three games that fit.",
+        body: "Each season now has a few picks made for it, like games to settle in with over the holiday break, and the app's colors change to match. Tap one and you get three games that fit.",
       },
       {
         icon: 'share-social-outline',

@@ -1,6 +1,7 @@
 Seasonal picks and better sharing.
 
-• New: seasonal picks on the Play tab, starting November 1, and colors that change with the season.
+• New: seasonal picks on the Play tab, with colors that change with the season.
 • Share all three picks as one card, with a link that shows friends what you got. Share links now open in the app.
 • Horror for every mood, and a lot more horror games.
+• Game cover art loads faster and more reliably.
 • Small fixes and polish throughout.
