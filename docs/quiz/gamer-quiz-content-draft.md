@@ -22,7 +22,7 @@ Share images: bold typography plus one big icon per type, in PlayNxt colors (Tom
 | 10 | The Trophy Hoarder | 🥇 | solo, skill, marathon, chill | You hated that game. HATED it. You 100 percented it anyway. Nobody has ever wanted a trophy more. |
 | 11 | The Backlog Dragon | 🐉 | neutral on everything | 312 games owned. Zero being played. Biggest collection of untouched games the world has ever seen. And it's sale season. |
 | 12 | The Lunch Break Legend | 🥪 | solo, quick, chill | You beat an ENTIRE game in 20 minute chunks while "answering emails." Your boss suspects nothing. Total genius. |
-| 13 | The Boss Fight Romantic | 💘 | solo, skill, story, chaos | You died to the same boss 60 times and called it a relationship. Honestly the healthiest relationship you've had in years. |
+| 13 | The Boss Fight Romantic | 💘 | solo, skill, marathon, chaos | You died to the same boss 60 times and called it a relationship. Honestly the healthiest relationship you've had in years. |
 | 14 | The Chaos Agent | 💥 | chaos, squad, quick, cozy | Never once used a car as a car. You've launched it off a mountain 400 times. Physics engineers weep. |
 | 15 | The Factory Philosopher | ⚙️ | solo, skill, marathon, chill, cozy | Nine hours. One screw. The most efficient screw factory ever built by a human being. Nobody needed the screw. |
 | 16 | The Cozy Ghost | 👻 | chill, spooky, story, solo | You want a haunted house, but a NICE one. Great kitchen, cute ghost, scented candles. Most refined horror fan alive. |
